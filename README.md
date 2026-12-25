@@ -5,6 +5,10 @@
 <br />
 
 <div align="center">
+  <a href="https://vedant-portfolio-pi-three.vercel.app">
+    <img src="https://img.shields.io/badge/Live_Portfolio-Visit_Site-e4c590?style=for-the-badge&logo=vercel&logoColor=e4c590&labelColor=0b0907" alt="Live Portfolio" />
+  </a>
+  &nbsp;
   <a href="https://github.com/Vedant-swami25">
     <img src="https://img.shields.io/badge/GitHub-Vedant--swami25-0b0907?style=for-the-badge&logo=github&logoColor=e4c590&labelColor=0b0907" alt="GitHub" />
   </a>
@@ -30,6 +34,20 @@ I'm **Vedant Swami**, a third-year **B.Tech** student specializing in **Artifici
 - Building practical, end-to-end **AI-powered applications** through model experimentation and full-stack engineering.
 - Actively exploring **LLMs**, **agentic AI workflows**, and reliable multi-provider AI orchestration.
 - Also serving as **Activity Co-Head** at *CoDE Club IT & AIML* and *Legacy X Hackathon*.
+
+<img src="./public/assets/icons/readme-divider.svg" alt="" width="100%" />
+
+## Live Portfolio
+
+Explore the deployed portfolio — featuring the custom WebGL 3D `VS` monogram, interactive orbital skills constellation, diagonal 3D project staircase, and local certificate gallery:
+
+<p>
+  <a href="https://vedant-portfolio-pi-three.vercel.app">
+    <img src="https://img.shields.io/badge/Live_Demo-Vercel-e4c590?style=for-the-badge&logo=vercel&logoColor=e4c590&labelColor=0b0907" alt="Live Demo on Vercel" />
+  </a>
+  &nbsp;&nbsp;
+  <strong><a href="https://vedant-portfolio-pi-three.vercel.app">vedant-portfolio-pi-three.vercel.app</a></strong>
+</p>
 
 <img src="./public/assets/icons/readme-divider.svg" alt="" width="100%" />
 
