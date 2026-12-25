@@ -1,0 +1,64 @@
+:root {
+  /* Deep black & warm obsidian surfaces */
+  --bg-void: #040302;
+  --bg-primary: #070504;
+  --bg-surface: #0e0b08;
+  --bg-elevated: #16110c;
+  --bg-glass: rgba(9, 7, 5, 0.8);
+
+  /* Warm off-white & bronze-tinted neutral typography */
+  --text-primary: #f4eee4;
+  --text-secondary: #b5a998;
+  --text-muted: #766a5c;
+  --text-ivory: #faf5ec;
+
+  /* Champagne-gold & bronze metallic accents */
+  --gold-light: #f3dfc0;
+  --gold-champagne: #e4c590;
+  --gold-warm: #c99d5d;
+  --bronze: #8c6239;
+  --bronze-deep: #4e341c;
+
+  --accent-gradient: linear-gradient(125deg, #f5e5cb 0%, #d4ae73 48%, #8f6538 100%);
+  --accent-line-gradient: linear-gradient(90deg, rgba(228, 197, 144, 0.82), rgba(140, 98, 57, 0.45), rgba(228, 197, 144, 0.08));
+
+  /* Borders & subtle glows */
+  --border-subtle: rgba(228, 197, 144, 0.11);
+  --border-strong: rgba(228, 197, 144, 0.28);
+  --border-gold: rgba(228, 197, 144, 0.52);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & rhythm */
+  --container-max: 1340px;
+  --container-pad: clamp(1.25rem, 4.5vw, 3.5rem);
+  --section-pad: clamp(5.5rem, 11vw, 9.5rem);
+  --nav-height: 4.5rem;
+
+  /* Radii */
+  --radius-xs: 0.2rem;
+  --radius-sm: 0.35rem;
+  --radius-md: 0.6rem;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 200ms ease;
+  --transition-base: 380ms var(--ease-cinematic);
+  --transition-slow: 700ms var(--ease-cinematic);
+
+  /* Layers */
+  --z-bg: 0;
+  --z-grain: 2;
+  --z-base: 5;
+  --z-nav: 50;
+  --z-progress: 60;
+  --z-modal: 85;
+  --z-cursor: 90;
+  --z-preloader: 100;
+}

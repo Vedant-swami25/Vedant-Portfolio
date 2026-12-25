@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="divLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e4c590" stop-opacity="0" />
+      <stop offset="28%" stop-color="#8c6239" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#e4c590" stop-opacity="0.72" />
+      <stop offset="72%" stop-color="#8c6239" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#e4c590" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="glint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff4df" stop-opacity="0" />
+      <stop offset="50%" stop-color="#fff4df" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#fff4df" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <line x1="60" y1="12" x2="1140" y2="12" stroke="url(#divLine)" stroke-width="1" />
+
+  <!-- Subtle travelling gold shimmer glint -->
+  <rect x="-120" y="11" width="160" height="2" fill="url(#glint)" opacity="0.75">
+    <animate attributeName="x" values="-160;1240" dur="5.5s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Minimal centered diamond crest -->
+  <polygon points="600,6 606,12 600,18 594,12" fill="#070504" stroke="#e4c590" stroke-width="1" />
+  <circle cx="600" cy="12" r="1.4" fill="#f3dfc0">
+    <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+</svg>
