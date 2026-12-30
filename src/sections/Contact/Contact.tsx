@@ -39,6 +39,7 @@ export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const [devErrorDetail, setDevErrorDetail] = useState<string | null>(null);
 
   const submittingRef = useRef(false);
   const toastTimerRef = useRef<number | null>(null);
@@ -97,6 +98,7 @@ export function Contact() {
     }
     if (errorBanner) {
       setErrorBanner(null);
+      setDevErrorDetail(null);
     }
   };
 
@@ -107,6 +109,7 @@ export function Contact() {
     if (submittingRef.current || isSubmitting) return;
 
     setErrorBanner(null);
+    setDevErrorDetail(null);
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -121,9 +124,15 @@ export function Contact() {
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
 
+    const missingEnvVars: string[] = [];
+    if (!publicKey) missingEnvVars.push('VITE_EMAILJS_PUBLIC_KEY');
+    if (!serviceId) missingEnvVars.push('VITE_EMAILJS_SERVICE_ID');
+    if (!templateId) missingEnvVars.push('VITE_EMAILJS_TEMPLATE_ID');
+
     try {
-      if (!publicKey || !serviceId || !templateId) {
-        throw new Error('EmailJS environment variables are not configured.');
+      if (missingEnvVars.length > 0) {
+        const detail = `Missing environment variable(s): ${missingEnvVars.join(', ')}`;
+        throw new Error(detail);
       }
 
       const submittedAt = new Date().toLocaleString('en-IN', {
@@ -133,8 +142,8 @@ export function Contact() {
       });
 
       const response = await emailjs.send(
-        serviceId,
-        templateId,
+        serviceId!,
+        templateId!,
         {
           from_name: name.trim(),
           from_email: email.trim(),
@@ -143,11 +152,11 @@ export function Contact() {
           to_email: personalInfo.email,
           submitted_at: submittedAt,
         },
-        { publicKey },
+        { publicKey: publicKey! },
       );
 
       if (response.status !== 200) {
-        throw new Error(`EmailJS returned status ${response.status}`);
+        throw new Error(`EmailJS returned status ${response.status}: ${response.text}`);
       }
 
       setName('');
@@ -159,9 +168,28 @@ export function Contact() {
         setShowSuccessToast(false);
         toastTimerRef.current = null;
       }, TOAST_DURATION_MS);
-    } catch {
+    } catch (error: unknown) {
       setShowSuccessToast(false);
       setErrorBanner(ERROR_MESSAGE);
+
+      if (import.meta.env.DEV) {
+        let detail = 'Unknown EmailJS error.';
+        if (error instanceof Error && error.message) {
+          detail = error.message;
+        } else if (typeof error === 'object' && error !== null) {
+          const maybeStatus = (error as { status?: unknown }).status;
+          const maybeText = (error as { text?: unknown }).text;
+          if (maybeStatus !== undefined || maybeText !== undefined) {
+            detail = `EmailJS error (${String(maybeStatus ?? 'unknown')}): ${String(maybeText ?? 'No details returned')}`;
+          }
+        }
+        setDevErrorDetail(detail);
+        console.error('[Contact/EmailJS]', {
+          detail,
+          missingEnvVars,
+          error,
+        });
+      }
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);
@@ -384,12 +412,20 @@ export function Contact() {
                   transition={{ duration: 0.22 }}
                 >
                   <AlertCircle size={16} className="shrink-0" aria-hidden="true" />
-                  <span className="flex-1">{errorBanner}</span>
+                  <div className="flex-1 min-w-0">
+                    <span className="block">{errorBanner}</span>
+                    {import.meta.env.DEV && devErrorDetail ? (
+                      <span className="contact-error-dev">{devErrorDetail}</span>
+                    ) : null}
+                  </div>
                   <button
                     type="button"
                     className="contact-error-close"
                     aria-label="Dismiss error message"
-                    onClick={() => setErrorBanner(null)}
+                    onClick={() => {
+                      setErrorBanner(null);
+                      setDevErrorDetail(null);
+                    }}
                   >
                     <X size={14} />
                   </button>

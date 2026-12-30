@@ -153,6 +153,20 @@ a.contact-row-link:hover .contact-row-arrow {
   border-bottom-color: var(--gold-champagne);
 }
 
+.minimal-field input:-webkit-autofill,
+.minimal-field input:-webkit-autofill:hover,
+.minimal-field input:-webkit-autofill:focus,
+.minimal-field textarea:-webkit-autofill,
+.minimal-field textarea:-webkit-autofill:hover,
+.minimal-field textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-ivory);
+  caret-color: var(--text-ivory);
+  -webkit-box-shadow: 0 0 0 1000px #060403 inset;
+  box-shadow: 0 0 0 1000px #060403 inset;
+  border-bottom-color: rgba(228, 197, 144, 0.35);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .minimal-field input:disabled,
 .minimal-field textarea:disabled {
   opacity: 0.6;
@@ -181,6 +195,16 @@ a.contact-row-link:hover .contact-row-arrow {
   color: #f4d3c9;
   font-size: 0.86rem;
   line-height: 1.45;
+}
+
+.contact-error-dev {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: rgba(244, 211, 201, 0.78);
+  overflow-wrap: anywhere;
 }
 
 .contact-error-close {
