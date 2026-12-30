@@ -140,7 +140,7 @@ export function Contact() {
           from_email: email.trim(),
           reply_to: email.trim(),
           message: message.trim(),
-          to_email: personalInfo.contactRecipientEmail,
+          to_email: personalInfo.email,
           submitted_at: submittedAt,
         },
         { publicKey },

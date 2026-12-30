@@ -67,7 +67,6 @@ export const personalInfo = {
   location: 'Pune, Maharashtra, India',
   phone: '+91-9579278177',
   email: 'vedantswami2006@gmail.com',
-  contactRecipientEmail: 'vedantswami2005@gmail.com',
   resumeUrl: '/resume/Vedant_Swami_Resume.pdf',
   focusAreas: [
     'Machine Learning',
