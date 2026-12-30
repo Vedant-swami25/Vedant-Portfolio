@@ -13,6 +13,13 @@ export interface EducationItem {
   cgpa: string;
 }
 
+export interface SecondaryEducationItem {
+  level: string;
+  board: string;
+  location: string;
+  detail: string;
+}
+
 export const personalInfo = {
   greeting: 'PORTFOLIO // 2026',
   name: 'VEDANT SWAMI',
@@ -29,23 +36,55 @@ export const personalInfo = {
     'AI Systems Builder',
   ],
   heroDescription:
-    "I'm a third-year B.Tech student specializing in Artificial Intelligence and Machine Learning, passionate about building intelligent applications and exploring emerging AI technologies.",
+    'Third-year B.Tech. AI & ML student building AI-powered applications, machine learning models, and LLM-based systems — currently researching Agentic AI architectures.',
   aboutParagraphs: [
-    "I'm Vedant Swami, a third-year B.Tech student specializing in Artificial Intelligence and Machine Learning at Progressive Education Society's Modern College of Engineering, Pune.",
-    "I'm interested in Machine Learning, Deep Learning, Computer Vision, Generative AI and LLM-powered applications.",
-    'I enjoy transforming ideas into practical applications through experimentation, model development and full-stack engineering.',
+    'Third-year B.Tech student specializing in Artificial Intelligence and Machine Learning with hands-on experience developing AI-powered applications, machine learning models, and LLM-based systems.',
+    'Skilled in Python, PyTorch, Deep Learning, Computer Vision, Generative AI, and full-stack development. Experienced in building practical AI solutions through projects involving model training, LLM integration, and AI orchestration.',
+    'Currently researching Agentic AI architectures and autonomous intelligent systems, with a strong interest in solving real-world problems through emerging AI technologies.',
   ],
+  research: 'Research paper on Agentic AI (in progress).',
   education: {
-    degree: 'B.Tech – Artificial Intelligence & Machine Learning',
+    degree: 'B.Tech. in Artificial Intelligence & Machine Learning',
     institution: "Progressive Education Society's Modern College of Engineering",
     location: 'Pune, Maharashtra',
-    duration: '2024 – 2028',
-    cgpa: '7.9/10',
+    duration: '09/2024 – Expected 06/2028',
+    cgpa: '7.9 / 10.00',
   } satisfies EducationItem,
+  secondaryEducation: [
+    {
+      level: 'H.S.C.',
+      board: 'Maharashtra State Board of Secondary Education',
+      location: 'Latur',
+      detail: '06/2024',
+    },
+    {
+      level: 'S.S.C.',
+      board: 'Maharashtra State Board of Secondary Education',
+      location: 'Latur',
+      detail: '92.80%',
+    },
+  ] satisfies SecondaryEducationItem[],
   location: 'Pune, Maharashtra, India',
+  phone: '+91-9579278177',
   email: 'vedantswami2006@gmail.com',
+  contactRecipientEmail: 'vedantswami2005@gmail.com',
   resumeUrl: '/resume/Vedant_Swami_Resume.pdf',
-  focusAreas: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'Generative AI', 'LLMs'],
+  focusAreas: [
+    'Machine Learning',
+    'Deep Learning',
+    'Computer Vision',
+    'Generative AI',
+    'Agentic AI',
+    'NLP',
+  ],
+  coreStrengths: [
+    'Communication',
+    'Initiative',
+    'Leadership',
+    'Problem Solving',
+    'Team Coordination',
+    'Time Management',
+  ],
   socials: [
     {
       label: 'GitHub',

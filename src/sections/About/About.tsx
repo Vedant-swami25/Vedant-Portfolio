@@ -32,6 +32,22 @@ export function About() {
                 </span>
               ))}
             </div>
+
+            <div className="about-research-note" aria-label="Current research">
+              <span className="about-ledger-key">Research</span>
+              <span className="about-research-text">{personalInfo.research}</span>
+            </div>
+
+            <div className="about-strengths-line" aria-label="Core strengths">
+              <span className="about-ledger-key">Core Strengths</span>
+              <div className="about-strengths-list">
+                {personalInfo.coreStrengths.map((strength) => (
+                  <span key={strength} className="about-strength-item">
+                    {strength}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -57,6 +73,18 @@ export function About() {
             <span className="about-ledger-key">CGPA</span>
             <span className="about-ledger-value about-ledger-score">{education.cgpa}</span>
           </div>
+
+          {personalInfo.secondaryEducation.map((item) => (
+            <div key={item.level} className="about-ledger-row">
+              <span className="about-ledger-key">{item.level}</span>
+              <span className="about-ledger-value about-ledger-secondary">
+                <span>
+                  {item.board} &middot; {item.location}
+                </span>
+                <span className="about-ledger-meta">{item.detail}</span>
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

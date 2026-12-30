@@ -3,6 +3,7 @@ export interface CertificationItem {
   index: string;
   title: string;
   issuer: string;
+  period: string;
   imageUrl: string;
   imageAlt: string;
   width: number;
@@ -15,6 +16,7 @@ export const certifications: CertificationItem[] = [
     index: '01',
     title: 'Go Beyond the Numbers: Translate Data into Insights',
     issuer: 'Google / Coursera',
+    period: '07/2026 – 08/2026',
     imageUrl: '/assets/images/certifications/google-data-insights.webp',
     imageAlt:
       'Go Beyond the Numbers: Translate Data into Insights certificate awarded to Vedant Swami by Google and Coursera',
@@ -26,6 +28,7 @@ export const certifications: CertificationItem[] = [
     index: '02',
     title: 'Foundations of Data Science',
     issuer: 'Google / Coursera',
+    period: '07/2026 – 08/2026',
     imageUrl: '/assets/images/certifications/google-foundations-data-science.webp',
     imageAlt:
       'Foundations of Data Science certificate awarded to Vedant Swami by Google and Coursera',
@@ -37,6 +40,7 @@ export const certifications: CertificationItem[] = [
     index: '03',
     title: 'Google AI Professional Certificate',
     issuer: 'Google / Coursera',
+    period: '07/2026 – 08/2026',
     imageUrl: '/assets/images/certifications/google-ai-professional.webp',
     imageAlt:
       'Google AI Professional Certificate awarded to Vedant Swami by Google and Coursera',

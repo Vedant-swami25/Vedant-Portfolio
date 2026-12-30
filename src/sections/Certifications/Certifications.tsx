@@ -64,7 +64,10 @@ export function Certifications() {
               <div className="cert-content">
                 <div className="cert-meta-line">
                   <span className="cert-index">{cert.index}</span>
-                  <span className="cert-issuer-tag">{cert.issuer}</span>
+                  <span className="cert-issuer-meta">
+                    <span className="cert-issuer-tag">{cert.issuer}</span>
+                    <span className="cert-period">{cert.period}</span>
+                  </span>
                 </div>
 
                 <h3 className="cert-name">{cert.title}</h3>

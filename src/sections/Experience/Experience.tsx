@@ -26,6 +26,7 @@ export function Experience() {
               <div className="timeline-index-col">
                 <span className="timeline-giant-num">{item.index}</span>
                 <span className="timeline-kind">{item.type}</span>
+                <span className="timeline-period">{item.period}</span>
               </div>
 
               <div className="timeline-detail-col">

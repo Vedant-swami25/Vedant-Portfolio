@@ -87,6 +87,59 @@
   margin-right: 0.55rem;
 }
 
+.about-research-note {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+}
+
+.about-research-text {
+  font-size: 0.96rem;
+  color: var(--text-ivory);
+}
+
+.about-strengths-line {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.about-strengths-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+}
+
+.about-strength-item {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.about-strength-item::before {
+  content: '—';
+  color: var(--bronze);
+  margin-right: 0.45rem;
+}
+
+.about-ledger-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+}
+
+.about-ledger-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+}
+
 .about-education-ledger {
   margin-top: clamp(3.5rem, 7vw, 5.75rem);
   margin-left: auto;
