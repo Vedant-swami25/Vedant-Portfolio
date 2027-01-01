@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { Download, Github, Linkedin, Mail } from 'lucide-react';
 import { MagneticButton } from '@/components/animations/MagneticButton';
 import { personalInfo, type SocialLink } from '@/data/personal';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -335,11 +335,11 @@ function GoldSculptureCanvas({ reducedMotion }: { reducedMotion: boolean }) {
 function SocialIcon({ platform }: { platform: SocialLink['platform'] }) {
   switch (platform) {
     case 'github':
-      return <Github size={16} />;
+      return <Github size={19} />;
     case 'linkedin':
-      return <Linkedin size={16} />;
+      return <Linkedin size={19} />;
     case 'email':
-      return <Mail size={16} />;
+      return <Mail size={19} />;
   }
 }
 
@@ -397,62 +397,43 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            className="hero-actions"
+            className="hero-primary-actions"
+            aria-label="Primary profile links and resume"
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.56, ease: MOTION_EASE }}
           >
-            <MagneticButton>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => scrollToSection('projects')}
-              >
-                Explore Projects
-                <ArrowDownRight size={15} />
-              </button>
-            </MagneticButton>
-            <MagneticButton>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => scrollToSection('about')}
-              >
-                About Me
-              </button>
-            </MagneticButton>
-          </motion.div>
-
-          <motion.div
-            className="hero-meta-row"
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.68, ease: MOTION_EASE }}
-          >
             <div className="hero-socials">
               {personalInfo.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  target={social.platform === 'email' ? undefined : '_blank'}
-                  rel={social.platform === 'email' ? undefined : 'noopener noreferrer'}
-                  className="hero-social-btn"
-                >
-                  <SocialIcon platform={social.platform} />
-                </a>
+                <MagneticButton key={social.label}>
+                  <a
+                    href={social.href}
+                    aria-label={social.label}
+                    title={social.label}
+                    target={social.platform === 'email' ? undefined : '_blank'}
+                    rel={social.platform === 'email' ? undefined : 'noopener noreferrer'}
+                    className="hero-social-btn"
+                  >
+                    <SocialIcon platform={social.platform} />
+                  </a>
+                </MagneticButton>
               ))}
             </div>
 
-            <a
-              href={personalInfo.resumeUrl}
-              download="Vedant_Swami_Resume.pdf"
-              aria-label="Download Vedant Swami Resume PDF"
-              className="hero-resume-link"
-            >
-              <Download size={13} />
-              <span>Resume</span>
-            </a>
+            <span className="hero-actions-divider" aria-hidden="true" />
+
+            <MagneticButton>
+              <a
+                href={personalInfo.resumeUrl}
+                download="Vedant_Swami_Resume.pdf"
+                aria-label="Download Vedant Swami Resume PDF"
+                title="Download Resume"
+                className="hero-resume-cta"
+              >
+                <Download size={16} />
+                <span>Resume</span>
+              </a>
+            </MagneticButton>
           </motion.div>
         </div>
 
